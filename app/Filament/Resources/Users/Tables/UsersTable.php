@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
@@ -15,6 +16,9 @@ class UsersTable
     {
         return $table
             ->columns([
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->toggleable(),
                 TextColumn::make('name')->sortable()->searchable(),
                 ImageColumn::make('avatar')->disk('public'),
                 TextColumn::make('email'),
@@ -24,7 +28,9 @@ class UsersTable
                 //
             ])
             ->recordActions([
+                DeleteAction::make(),
                 EditAction::make(),
+
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
